@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Página con Carrusel</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+    .carrusel {
+      position: relative;
+      max-width: 600px;
+      margin: auto;
+      overflow: hidden;
+      border: 2px solid #333;
+      border-radius: 10px;
+    }
+    .imagenes {
+      display: flex;
+      transition: transform 0.5s ease-in-out;
+    }
+    .imagenes img {
+      width: 600px;
+      height: 400px;
+    }
+    .boton {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background-color: rgba(0,0,0,0.5);
+      color: white;
+      border: none;
+      padding: 10px;
+      cursor: pointer;
+    }
+    .prev { left: 10px; }
+    .next { right: 10px; }
+    .texto {
+      max-width: 600px;
+      margin: 20px auto;
+      padding: 15px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      background-color: #f9f9f9;
+    }
+  </style>
+</head>
+<body>
+
+  <h1 style="text-align:center;">ACTIVIDADES DE DISEÑO DIGITAL</h1>
+
+  <div class="carrusel">
+    <div class="imagenes" id="imagenes">
+      <img src="teoriadecolor.jpg" alt="Imagen 1">
+      <img src="pixelchico.jpg" alt="Imagen 2">
+      <img src="pixelmediano.jpg" alt="Imagen 3">
+      <img src="pixelgrande.jpg" alt="Imagen 4">
+      <img src="vector.jpg" alt="Imagen 5">
+      <img src="alfabero1.jpg" alt="Imagen 6">
+      <img src="alfabeto2.jpg" alt="Imagen 7">
+      <img src="cartel.jpg" alt="Imagen 8">
+      <img src="flayer.jpg" alt="Imagen 9">
+      <img src="carteldigital.jpg" alt="Imagen 10">
+      <img src="flayerdigital.jpg" alt="Imagen 20">
+      <img src="logodigital.jpg" alt="Imagen 6">
+      <img src="logodigital2.jpg" alt="Imagen 6">
+      <img src="logodigital3.jpg" alt="Imagen 6">
+    </div>
+    <button class="boton prev" onclick="mover(-1)">&#10094;</button>
+    <button class="boton next" onclick="mover(1)">&#10095;</button>
+  </div>
+
+  <div class="texto">
+    <li><h5>1.TEORIA DE COLOR🎨</h5></li>
+      <li><h5>2.PIXEL CHICO🐮</h5></li>
+       <li><h5>3.PIXEL MEDIANO🐮</h5></li>
+     <li><h5>4.PIXEL GRANDE🐮</h5></li>
+      <li><h5>5.VECTOR🌱</h5></li>
+       <li><h5>6.ALFABETO 1📝</h5></li>
+     <li><h5>7.ALFABETO 2📝</h5></li>
+      <li><h5>8.CARTEL 📄</h5></li>
+       <li><h5>9.FLAYER📃</h5></li>
+     <li><h5>10.CARTEL DIGITAL📱</h5></li>
+      <li><h5>11.FLAYER DIGITAL📱</h5></li>
+       <li><h5>12.LOGO DIGITAL🖨</h5></li>
+     <li><h5>13.LOGO DIGITAL2🥫</h5></li>
+      <li><h5>14.LOGO DIGITAL3🥫</h5></li>
+    
+     
+    <p id="descripcion">DESCRIPCIÓN...</p>
+  </div>
+
+  <script>
+    let indice = 0;
+    const descripciones = [
+     "1. Nuestro docente nos compartio un pdf, donde se nos explicaba la -Introduccion-Pioneros que dieron origen -Estandares se color-Colores primarios,secundarios y terciarios",
+      "2.Realizamos un dibujo en tamaño chico pixeleado para distingirlo de lo vectorial.",
+      "Tercera imagen:Lo mismo en tamañao mediano.",
+      "Cuarta imagen:y por ulrimo en tamaño grande.",
+      "Quinta imagen:Nuestro docente nos dio un alfabeto el cual le dimos nuesteo propio estilo, que despues subimos a interner para poder ocupar de cada letra.",
+      "Sexta imagen:Con esas letras diseñamos nuestro cartel y flayer digital."
+    ];
+
+    function mover(direccion) {
+      const imagenes = document.getElementById("imagenes");
+      const total = imagenes.children.length;
+      indice = (indice + direccion + total) % total;
+      imagenes.style.transform = `translateX(${-indice * 600}px)`;
+      document.getElementById("descripcion").textContent = descripciones[indice];
+    }
+
+    // Inicializar descripción
+    document.getElementById("descripcion").textContent = descripciones[indice];
+  </script>
+  
+</body>
+</html>
+
